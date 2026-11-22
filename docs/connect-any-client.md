@@ -1,6 +1,6 @@
 # 连接任意 MCP 客户端
 
-如果你的应用不是 Claude、Cursor、ChatGPT/Codex 或 Grok/Grok Bot，或者应用的连接器商店中没有 KuroKit，请使用本页。对于 Meta Muse 和 OpenAI dots，请先查看[客户端支持矩阵](client-support.md)；这些应用使用各自的连接器或插件目录。
+如果你的应用不是 Claude、Cursor、ChatGPT/Codex、Grok/Grok Bot 或 Meta Muse，或者应用的连接器商店中没有 KuroKit，请使用本页。Meta Muse 在聊天中输入「connect this mcp server: https://mcp.kurokit.com/mcp」即可连接。对于 OpenAI dots，请先查看[客户端支持矩阵](client-support.md)；dots 使用已安装的插件，且没有自定义 MCP 网址。
 
 ## 1. 先查看应用的商店
 

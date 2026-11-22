@@ -46,7 +46,7 @@ KuroKit 监控网页、RSS 源和官方 API。当有内容发生变化时，它�
 - [Grok / Grok Bot](docs/connect-grok-bot.md)
 - [其他 MCP 客户端](docs/connect-any-client.md)
 
-Meta Muse 和 OpenAI dots 使用各自的连接器或插件目录，目前尚未收录 KuroKit。在向用户承诺这些应用的配置方式之前，请先查看[客户端支持矩阵](docs/client-support.md)。
+Meta Muse 可在聊天中输入「connect this mcp server: https://mcp.kurokit.com/mcp」直接连接（已实测）。OpenAI dots 使用插件且没有公开的自定义 MCP 网址，KuroKit 尚未发布为插件。请见[客户端支持矩阵](docs/client-support.md)。
 
 ## 把变更推送到工作流
 
