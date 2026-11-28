@@ -37,6 +37,7 @@ KuroKit 可以监控目标在重复列表中的位置，例如搜索结果、购
 - 第一次检查会建立基准；之后的位置变动才会通知。
 - 排名包含广告；`topN` 默认 20（最多 100）。
 - Dashboard 的选择器可以点击列表中的任一项目，自动找出整个列表。MCP 请传入指向列表容器的 selector，或使用 `requestSelectorPick`。
+- 如果使用了 `requestSelectorPick`，请把它返回的 `pickMode` 传给 `createMonitor.pickMode`，让 Dashboard 锁定真人实际选取的模式。
 - JS、登录后或拦截机器人的页面，请使用 `renderMode: "live_tab"`。
 
 如果需要多关键词、多地区的 SEO 排名面板、关键词研究、反向链接或网站审计，请搭配 SEO 工具使用。
