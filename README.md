@@ -60,7 +60,7 @@ MCP 的 `getEvents` 只支持拉取（pull），无需选择通道。
 - 无需扩展即可监控 **RSS 源**。
 - 无需扩展即可监控**官方 API**。
 
-免费方案包含一个生效中的监控项。当前限制见 https://kurokit.com/pricing。
+免费方案不会过期。当前限制见 https://kurokit.com/pricing。
 
 ## 示例
 

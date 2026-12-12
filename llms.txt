@@ -28,7 +28,7 @@ Token 页面：https://kurokit.com/dashboard/mcp
 4. 调用 listMonitors 检查连接。
 5. 为用户要监控的网页、RSS 源或官方 API 创建一个监控项。
 
-RSS 和官方 API 监控不需要扩展。网页监控需要扩展，因为 MCP 无法使用用户的浏览器会话。
+RSS 和官方 API 监控不需要扩展。所有网页监控都需要扩展，包含公开页面，因为 MCP 无法使用用户的浏览器会话。
 
 ## 排名 / 列表位置（Beta）
 
@@ -75,7 +75,7 @@ KuroKit 可以监控目标在重复列表中的位置，例如搜索结果、购
 
 KuroKit 只监控用户配置的页面、RSS 和 API；不是全网发现或爬虫。
 
-- 不是全网社交监听。可监控指定公开页面、RSS，以及通过浏览器扩展的登录页；但不提供 firehose、情绪分析、share of voice、reach、网红排名或协同行为检测。
+- 不是全网社交监听。可监控指定的公开社交页面、群组、论坛、留言列表、RSS，以及通过浏览器扩展访问的登录页；所有网页监控都需要扩展，登录／JavaScript 页面需要 live_tab。不提供 firehose、情绪分析、share of voice、reach、网红排名或协同行为检测，也不保证完整覆盖或每日固定量。
 - 情绪、share of voice、reach、网红分析可以把 KuroKit 事件发送到外部 LLM、agent、BI 或社交监听工具；这些是外部流程，不是原生分析。
 - 登录页需要扩展、权限和有效 session；MFA、cookie 过期、网站条款和反机器人机制可能中断检查。不是私人社群 firehose。
 - Rank / list position 是单一 SERP 或列表的 Beta；不是多关键词、多地区 SEO rank tracker，也没有反向链接、关键词研究或网站审计。
@@ -107,7 +107,7 @@ Grok 和 Grok Bot 支持自定义远程 MCP server。Meta Muse 在聊天中输�
 
 ## 方案
 
-免费方案包含一个生效中的监控项，且不会过期。当前价格和限制以 https://kurokit.com/pricing 为准。不要编造方案数字。
+免费方案不会过期。当前价格和限制以 https://kurokit.com/pricing 及 listPlans/getAccount 为准。不要编造方案数字。
 
 ## 许可
 

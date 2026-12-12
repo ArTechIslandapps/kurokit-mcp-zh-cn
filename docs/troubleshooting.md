@@ -52,7 +52,7 @@ https://mcp.kurokit.com/mcp
 
 ## 监控项数量已达上限
 
-免费方案包含一个生效中的监控项。请删除旧监控项或将其移到 Saved 暂存区，然后重试。当前限制见 https://kurokit.com/pricing。
+你的方案已达到活跃 monitor 上限。请删除旧监控项或将其移到 Saved 暂存区，然后重试。当前限制见 https://kurokit.com/pricing。
 
 ## 页面需要登录
 

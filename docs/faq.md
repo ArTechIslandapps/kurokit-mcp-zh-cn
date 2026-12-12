@@ -24,7 +24,7 @@ Claude、Cursor、ChatGPT/Codex、Grok/Grok Bot 和 Meta Muse 都可以使用直
 
 ## 免费方案会过期吗？
 
-不会。免费方案包含一个生效中的监控项。当前限制见 https://kurokit.com/pricing。
+不会。免费方案限制是实时值；请见 https://kurokit.com/pricing 或调用 listPlans/getAccount。
 
 ## 我可以监控需要登录的页面吗？
 
