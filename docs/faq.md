@@ -36,7 +36,15 @@ Claude、Cursor、ChatGPT/Codex、Grok/Grok Bot 和 Meta Muse 都可以使用直
 
 ## 在哪里获取 token？
 
-打开 https://kurokit.com/dashboard/mcp 并点击 **Create token**。把 token 粘贴到 AI 应用的 MCP 设置中，而不是聊天框里。
+打开 https://kurokit.com/dashboard/mcp，点击 **Create token** 或 **Create read-only token**。只读 token（scope `mcp:read`）可调用 `listMonitors`、`getEvents`、`getMonitorLogs`、`testMonitorConfig` 等只读工具，但不能创建、修改、立即检查、批量、定时或删除。请把 token 粘贴到 AI 应用的 MCP 设置中，而不是聊天框里。没有 scope claim 的旧 token 保持完整权限。
+
+## MCP 是 KuroKit 独有的吗？
+
+不是。Visualping、Distill.io、ChangeTower、PageCrawl.io、Wachete、changedetection.io 也公开记载 MCP 或 AI／API 集成；请按各供应商当前方案与范围确认。KuroKit 的重点是创建和管理自定义变更监控并拉取结构化事件，并非宣称 MCP 独家。
+
+## MCP 有 prompts 与 resources 吗？
+
+有。服务器通过标准 MCP prompts/resources 方法提供静态只读 prompts（company_watchlist、sec_filings、industry_announcements、watchlist_digest_schedule、on_demand_watchlist_summary、monitor_health_triage、rank_list_position、color_state_watch）与 resources（kurokit://docs/overview、kurokit://docs/quickstart、kurokit://docs/agent-playbook、kurokit://docs/tool-reference、kurokit://docs/security）。它们只提供流程与安全指引，不含账号数据，也不会改变监控或设置。
 
 ## 为什么单独打开 `https://kurokit.com/oauth/authorize` 不起作用？
 
@@ -58,7 +66,19 @@ KuroKit 可能会在验证你的 monitor 规则后，尝试重新定位唯一匹
 
 ## KuroKit 会把我的密码或 cookie 发送到服务器吗？
 
-网页检查不会：扩展程序使用浏览器现有的登录 session，不会把站点密码或 session cookie 发送到 KuroKit。它会将监控区域的 HTML/文本与检查 metadata 发送到 KuroKit。RSS、official API 与 custom JSON（`user_api`）由 KuroKit 服务器抓取；`user_api` 请求凭据保存在服务器端仅 service-role 可读的表（未做静态字段加密）。若你开启 AI 过滤或生成手动摘要，相关的变更文本/diff 与条件会发送到 KuroKit 配置的 AI 供应商；数字检查与未开启同义词 AI 的关键字检查不会调用 LLM。
+网页检查不会：扩展程序使用浏览器现有的登录 session，不会把站点密码或 session cookie 发送到 KuroKit。它会将监控区域的 HTML/文本与检查 metadata 发送到 KuroKit。RSS、official API 与 custom JSON（`user_api`）由 KuroKit 服务器抓取；`user_api` 只能在 Dashboard 设置，请求凭据保存在服务器端仅 service-role 可读的表（未做静态字段加密）。若你开启 AI 过滤／同义词 AI、生成手动摘要或收到定时 watchlist digest 摘要，相关的变更文本/diff 与条件会发送到 KuroKit 配置的 AI 供应商；数字检查与未开启同义词 AI 的关键字检查不会调用 LLM。
+
+## 助手可以立即检查 monitor 或读取 logs 吗？
+
+可以。`checkNow` 使用与 Dashboard Check now 相同的立即检查流程（网页检查排入扩展程序队列；服务器来源立即抓取）。`getMonitorLogs` 返回 monitor 健康状态、期间用量、最近 monitor_logs 与计数；KuroKit 不会为每次未变更的检查保存一行。`triageEvents` 可标记 seen／flagged／hidden，默认事件拉取排除 hidden，`includeHidden=true` 可包含。
+
+## 可以定时 watchlist 报告吗？
+
+可以，需选择启用。`scheduleWatchlistDigest` 为一个 watchlist 设置每日或每周 UTC 的 Email/Telegram 摘要；cron 按上次发送（或上次查看／7 天）后的事件生成摘要，并把历史保存在 `listWatchlistDigests`。它是 watchlist 报告，不是逐事件主题通知、通知分组或 webhook 分发；Dashboard 手动摘要仍另行操作。
+
+## 可以通过 MCP 使用颜色 monitor 或 custom JSON 吗？
+
+颜色/状态模式可通过 MCP 用于网页（`css_scrape`）monitor，但需要 selector 并设置 `pickMode: "color"` 或 `visual://` box（`visual://` 坐标仍以 Dashboard picker 最方便）。Custom JSON（`user_api`）只能在 Dashboard 设置，因为请求凭据不得通过对话或 MCP 传递；CSV export 也保持 Dashboard-only，agent 应自行用 `getEvents`／`getHistoricalDiff` 格式化。
 
 ## 在哪里可以获得帮助？
 
