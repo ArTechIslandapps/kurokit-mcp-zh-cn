@@ -62,6 +62,16 @@ MCP 的 `getEvents` 只支持拉取（pull），无需选择通道。
 
 免费方案不会过期。当前限制见 https://kurokit.com/pricing。
 
+### 网页改版时会怎样
+
+KuroKit 可能会尝试高信心 selector 救援：扩展程序会寻找唯一的挑选时文本锚点，或从脆弱 selector 放宽候选，然后按每个启用中 monitor 的规则验证，且必须在连续两次检查看到同一候选才会接受。接受后会保存新 selector、静默重建 baseline，并记录一条不发送通知的“已自动修复”事件。被拒绝或含糊的候选会走原本的 selector failed 流程，请你重新选取监控区域。`visual://` selector 不会自动救援。
+
+### 数据流与隐私
+
+网页（`css_scrape`）检查由用户的浏览器通过扩展程序执行，使用浏览器现有的登录 session。密码与站点 session cookie 留在浏览器，不会发送到 KuroKit；监控区域的 HTML/文本与检查 metadata 会发送到 KuroKit。RSS、official API 与 custom JSON 由 KuroKit 服务器抓取；custom JSON（`user_api`）请求凭据保存在服务器端仅 service-role 可读的表（未做静态字段加密）。网页检查需要浏览器保持运行、扩展程序保持连接并已 Allow 该站点；KuroKit 不会悄悄把网页检查切换成服务器端抓取。AI 过滤与手动摘要可能会把相关的变更文本/diff 与条件发送到 KuroKit 配置的 AI 供应商。详见 [SECURITY.md](SECURITY.md)。
+
+Topic 是一种引导式多来源流程，会创建一个 topic watchlist 并为每个来源各创建一个 monitor；相关 MCP 工具包括 `createTopic`、`getTopicSummary`、`listWatchlists` 与 `getEvents({ watchlistId })`。Topic 不会新增 topic 级通知或排程摘要。
+
 ## 示例
 
 [examples](examples/) 文件夹中提供了备用的自定义 server 配置：
