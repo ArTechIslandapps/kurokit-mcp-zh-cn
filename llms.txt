@@ -71,6 +71,18 @@ KuroKit 可以监控目标在重复列表中的位置，例如搜索结果、购
 - 已保存/草稿监控在恢复前不会出现在主题时间线。
 - 没有公开分享链接、跨主题分析、去重或覆盖率评分。
 
+## 安全与数据流
+
+- 网页（`css_scrape`）检查由用户的浏览器通过扩展程序执行，使用浏览器现有的登录 session。密码与 session cookie 留在浏览器，不会发送到 KuroKit；MCP 不能使用用户的浏览器 session 抓取。扩展程序会把监控区域的 HTML/文本与检查 metadata 发送到 KuroKit。
+- 浏览器必须保持运行、扩展程序保持连接并已 Allow 该站点；浏览器关闭/休眠或权限被撤销时，网页检查会暂停，可能显示 stale / 需要注意的状态。KuroKit 不会悄悄把网页来源切换成服务器端抓取。
+- RSS、official API 与 custom JSON（`user_api`）由 KuroKit 服务器抓取。`user_api` 凭据保存在服务器端、仅 service-role 可读的凭据表；静态字段加密（at-rest column encryption）未应用。
+- AI 语义/主题过滤与手动摘要会把相关的变更文本/diff 与条件发送到 KuroKit 配置的 AI 供应商；数字检查，以及未开启同义词 AI 的关键字检查，不会调用 LLM，而关键字同义词 AI 与主题 AI 可能会调用。
+- KuroKit 保存事件、diff、hash、清理后的 baseline/状态摘要与 metadata，不保存完整页面 HTML 归档或截图图像。
+
+## Selector 救援
+
+网页来源的配置 selector 若匹配不到任何元素，扩展程序可能会尝试唯一的挑选时文本锚点，或从已知脆弱模式放宽 selector。服务器会按每个启用中 monitor 的规则验证候选，且必须在连续两次检查看到同一候选才会接受。接受后会保存新 selector、静默重建 baseline，并记录一条不发通知的“已自动修复”事件。被拒绝或含糊的候选会走原本的 selector failed 流程，需要重新选取区域。`visual://` selector 不会自动救援。
+
 ## 能力边界
 
 KuroKit 只监控用户配置的页面、RSS 和 API；不是全网发现或爬虫。

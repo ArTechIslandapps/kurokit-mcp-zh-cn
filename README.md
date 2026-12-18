@@ -97,7 +97,7 @@ MCP 的 `getEvents` 只支持拉取（pull），无需选择通道。
 - 不要把密码、token 或卡号粘贴到 AI 对话中。
 - 在 https://kurokit.com/dashboard/mcp 创建和撤销 token。
 - 仅在 KuroKit 或 Stripe 页面上确认付款。
-- 漏洞报告方式见 [SECURITY.md](SECURITY.md)。
+- 数据流/凭据说明与漏洞报告方式见 [SECURITY.md](SECURITY.md)。
 
 ## 文档
 

@@ -20,6 +20,14 @@ KuroKit MCP 使用 Bearer token，请像对待密码一样对待它。
 - 在 https://kurokit.com/dashboard/mcp 创建和撤销 token。
 - 示例中请使用占位符 `PASTE_TOKEN_FROM_DASHBOARD_MCP`。
 
+## 数据流与凭据
+
+- 网页（`css_scrape`）检查由用户的浏览器通过扩展程序执行，使用浏览器现有的登录 session。密码与站点 session cookie 留在浏览器，不会发送到 KuroKit；扩展程序会把监控区域的 HTML/文本与检查 metadata（来源 URL、hash、signature、诊断信息、设备信息）发送到 KuroKit。
+- 网页检查需要浏览器保持运行、扩展程序保持连接并已 Allow 该站点。浏览器关闭/休眠或权限被撤销时会暂停网页检查；KuroKit 不会悄悄把网页来源切换成服务器端抓取。
+- RSS、official API 与 custom JSON（`user_api`）由 KuroKit 服务器抓取。`user_api` 请求凭据保存在服务器端的 `watched_source_api_keys`（仅 service-role 可读，没有 authenticated RLS/PostgREST 访问；未应用静态字段加密）。
+- AI 语义/主题过滤、关键字同义词 AI（仅在字面关键字匹配未命中时使用）与手动 watchlist 摘要会把相关的变更文本/diff 与条件发送到 KuroKit 配置的 AI 供应商。数字检查与未开启同义词 AI 的关键字检查不会调用 LLM。
+- KuroKit 保存事件、diff、hash、清理后的 baseline/状态摘要、来源配置（包含挑选时的 textAnchor）与 metadata；不保存完整页面 HTML 归档或截图图像。
+
 ## 付款
 
 仅在 KuroKit 或 Stripe 页面上确认付款。不要在 AI 对话中发送卡号。

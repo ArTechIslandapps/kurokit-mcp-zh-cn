@@ -52,6 +52,14 @@ MCP 的 `getEvents` 只支持拉取（pull），无需选择通道。
 
 打开 https://kurokit.com/dashboard。你也可以让助手调用 `listMonitors`。
 
+## 如果网页改版了会怎样？
+
+KuroKit 可能会在验证你的 monitor 规则后，尝试重新定位唯一匹配的监控区域。同一个候选必须连续两次检查都出现，才会接受新的 selector；接受后会静默重建 baseline，并记录一条不发送内容通知的“已自动修复”事件。若验证失败或匹配候选不明确，monitor 会走原本的 selector failed 流程，请你重新选取监控区域。`visual://` selector 不会自动救援。
+
+## KuroKit 会把我的密码或 cookie 发送到服务器吗？
+
+网页检查不会：扩展程序使用浏览器现有的登录 session，不会把站点密码或 session cookie 发送到 KuroKit。它会将监控区域的 HTML/文本与检查 metadata 发送到 KuroKit。RSS、official API 与 custom JSON（`user_api`）由 KuroKit 服务器抓取；`user_api` 请求凭据保存在服务器端仅 service-role 可读的表（未做静态字段加密）。若你开启 AI 过滤或生成手动摘要，相关的变更文本/diff 与条件会发送到 KuroKit 配置的 AI 供应商；数字检查与未开启同义词 AI 的关键字检查不会调用 LLM。
+
 ## 在哪里可以获得帮助？
 
 - 安装指南：https://kurokit.com/docs/mcp
