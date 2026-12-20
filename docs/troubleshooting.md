@@ -46,6 +46,8 @@ https://mcp.kurokit.com/mcp
 
 **Connected** 只表示扩展已登录，并不表示站点已被允许。
 
+如果曾关闭浏览器或电脑休眠，检查会暂停。重新打开并保持扩展已连接、站点已允许后，下一次成功检查会将当前页面与最后保存的 baseline 比较，并报告期间的净变化，不会重播中间每一次变化。重开后想立即确认，可运行 Check now。RSS 与官方 API 监控由服务器端继续运行，不需要浏览器。
+
 ## 首次检查显示 0 个事件
 
 这是正常的。首次检查只保存快照，第二次检查才可能发现变化。等待 5–10 分钟，然后再次查询事件。
@@ -56,7 +58,7 @@ https://mcp.kurokit.com/mcp
 
 ## 页面需要登录
 
-当已安装浏览器扩展（Chrome 或 Edge）且站点已被允许时，KuroKit 可以监控你已经登录的页面。AI 应用不会收到你的密码或会话 cookie。
+当已安装浏览器扩展（Chrome 或 Edge）且站点已被允许时，KuroKit 可以监控你已经登录的页面。AI 应用不会收到你的密码或会话 cookie。KuroKit 不会绕过登录、MFA、CAPTCHA 或反机器人控制。如果 session 过期或页面出现 CAPTCHA／验证挑战，请打开页面、重新登录或完成验证，然后运行 Check now。
 
 ## 页面使用 JavaScript 构建
 
@@ -64,7 +66,7 @@ https://mcp.kurokit.com/mcp
 
 ## 助手找不到页面中正确的区域
 
-请使用 KuroKit 控制台上的点击选取工具。如果监控项始终为空，请在那里设置监控区域。
+请让助手调用 `requestSelectorPick`。它会返回选取链接和设置指引；如果未检测到扩展，还会附上 Chrome／Edge 下载链接。请在已安装并连接 KuroKit 扩展的同一浏览器中打开选取链接、允许该站点，并点击要监控的区域，然后让助手调用 `getSelectorPickResult`。Dashboard 的点击选取工具仍可作为备用；如果缺少扩展，选取页面会显示安装／连接检查清单。
 
 ## n8n、Make、Zapier 或我的 webhook 收不到任何内容
 

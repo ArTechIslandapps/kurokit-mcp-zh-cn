@@ -11,7 +11,7 @@ Edge 扩展：https://microsoftedge.microsoft.com/addons/detail/kurokit-webpage-
 ## 端点
 
 - MCP 网址：https://mcp.kurokit.com/mcp
-- 只读选项：Dashboard 可创建只读 token，OAuth 可请求 `scope=mcp:read`。只读 token 可调用 `listMonitors`、`getEvents`、`getMonitorLogs`、`getHistoricalDiff`、`listWatchlistDigests`、`testMonitorConfig`、`suggestSelector` 等只读工具；写入工具会返回 `read_only_token`。没有 scope claim 的旧 token 保持完整权限。
+- 只读选项：Dashboard 可创建只读 token，OAuth 可请求 `scope=mcp:read`。只读 token 是账号级：可调用 `listMonitors`、`getEvents`、`getMonitorLogs`、`getHistoricalDiff`、`listWatchlistDigests`、`testMonitorConfig`、`suggestSelector` 等只读工具，读取账号内的 monitors、events 与 watchlist digests；写入工具会在扣除额度前返回 `read_only_token`。它无法限制为只读单个 watchlist 或通知分组。没有 scope claim 的旧 token 保持完整权限。
 - MCP 并非 KuroKit 独有：其他变更监控工具也提供 MCP 或 AI／API 集成；请比较监控模型、来源支持与结构化事件输出。
 - 静态只读 MCP prompts（company_watchlist、sec_filings、industry_announcements、watchlist_digest_schedule、on_demand_watchlist_summary、monitor_health_triage、rank_list_position、color_state_watch）与 resources（kurokit://docs/overview、quickstart、agent-playbook、tool-reference、security）提供流程指引；不含账号数据、不改变状态、不消耗工具调用额度。
 - 传输方式：Streamable HTTP
@@ -79,10 +79,11 @@ KuroKit 可以监控目标在重复列表中的位置，例如搜索结果、购
 ## 安全与数据流
 
 - 网页（`css_scrape`）检查由用户的浏览器通过扩展程序执行，使用浏览器现有的登录 session。密码与 session cookie 留在浏览器，不会发送到 KuroKit；MCP 不能使用用户的浏览器 session 抓取。扩展程序会把监控区域的 HTML/文本与检查 metadata 发送到 KuroKit。
-- 浏览器必须保持运行、扩展程序保持连接并已 Allow 该站点；浏览器关闭/休眠或权限被撤销时，网页检查会暂停，可能显示 stale / 需要注意的状态。KuroKit 不会悄悄把网页来源切换成服务器端抓取。
+- 浏览器必须保持运行、扩展程序保持连接并已 Allow 该站点；浏览器关闭/休眠或权限被撤销时，网页检查会暂停，可能显示 stale / 需要注意的状态。重新打开并保持扩展已连接、站点已允许后，下一次成功检查会将当前页面与最后保存的 baseline 比较，并报告期间的净变化；暂停期间的中间变化不会补回。RSS、official API 与 `user_api` 由服务器抓取，不受影响。KuroKit 不会悄悄把网页来源切换成服务器端抓取。
 - RSS、official API 与 custom JSON（`user_api`）由 KuroKit 服务器抓取。`user_api` 凭据保存在服务器端、仅 service-role 可读的凭据表；静态字段加密（at-rest column encryption）未应用。
 - AI 语义/主题过滤、关键字同义词 AI、手动摘要与定时 watchlist digest 摘要会把相关的变更文本/diff 与条件发送到 KuroKit 配置的 AI 供应商；数字检查与未开启同义词 AI 的关键字检查不会调用 LLM，而关键字同义词 AI 与主题 AI 可能会调用。
-- KuroKit 保存事件、diff、hash、清理后的 baseline/状态摘要与 metadata，不保存完整页面 HTML 归档或截图图像。
+- AI 摘要边界：没有内置逐事件 AI 摘要或 0–100 重要性分数。`topic_ai` 返回是否匹配、置信度与一行匹配原因；Dashboard 手动摘要与选择启用的定时 watchlist digest 会总结单个 watchlist（AI 可用时使用 AI，否则回退规则式摘要）。agent 可用自己的模型从 `getEvents`／`getHistoricalDiff` 自行摘要或分类；KuroKit 不会写回这些结果。
+- KuroKit 保存事件、diff、hash、清理后的 baseline/状态摘要与 metadata，不保存完整页面 HTML 归档或截图图像。变更历史以事件为基础：`getHistoricalDiff` 返回单个 monitor 最多约 180 天，且不保存每次未变更检查的一行。
 
 ## Selector 救援
 
@@ -90,13 +91,14 @@ KuroKit 可以监控目标在重复列表中的位置，例如搜索结果、购
 
 ## 能力边界
 
-KuroKit 只监控用户配置的页面、RSS 和 API；不是全网发现或爬虫。
+KuroKit 只监控你设置的页面、RSS 与 API；它不是爬虫或全网探索引擎。这让范围、成本与噪声可预期；需要全网探索时，请搭配爬虫或搜索 API。
 
-- 不是全网社交监听。可监控指定的公开社交页面、群组、论坛、留言列表、RSS，以及通过浏览器扩展访问的登录页；所有网页监控都需要扩展，登录／JavaScript 页面需要 live_tab。不提供 firehose、情绪分析、share of voice、reach、网红排名或协同行为检测，也不保证完整覆盖或每日固定量。
+- 支持指定的公开页面、RSS、官方 API，以及通过扩展程序访问的登录页；当用户可访问且平台提供稳定列表／区块时，特定公开社交页面、群组、论坛或留言列表可作为 css_scrape 目标。所有网页检查都需要扩展程序；登录／JavaScript 页面需要 live_tab 与开着的浏览器。覆盖范围取决于平台暴露的内容，不保证完整。外部 LLM、agent 或 BI 扩展可加入情绪、share of voice、reach、网红排名或协同行为分析；这些不是原生指标。
 - 情绪、share of voice、reach、网红分析可以把 KuroKit 事件发送到外部 LLM、agent、BI 或社交监听工具；这些是外部流程，不是原生分析。
 - 登录页需要扩展、权限和有效 session；MFA、cookie 过期、网站条款和反机器人机制可能中断检查。不是私人社群 firehose。
-- Rank / list position 是单一 SERP 或列表的 Beta；不是多关键词、多地区 SEO rank tracker，也没有反向链接、关键词研究或网站审计。
-- KuroKit 存储变化事件和 diff，不存储完整 HTML 快照。
+- Rank / list position 监控单一 SERP 或列表（Beta）。需要多关键字、多地区 SEO 排名追踪时，请搭配 SEO suite。
+- KuroKit 保存结构化变更事件、diff、hash 与清理后的 baseline，不保存完整页面 HTML 快照或截图存档。需要全页视觉查看或留存时，请使用视觉 diff 或归档工具。
+- KuroKit 是托管服务：Web 应用、MCP 服务器与扩展由 KuroKit 运营，目前没有自托管版或数据驻留地区选项。如果自托管或数据驻留是必要条件，请选择 changedetection.io 等自托管监控工具。
 - 方案上限、MCP 调用额度和 AI/action 配额是实时值；请用 listPlans 和 getAccount，不要写死价格或上限。
 
 ## 客户端说明
@@ -118,7 +120,7 @@ Grok 和 Grok Bot 支持自定义远程 MCP server。Meta Muse 在聊天中输�
 
 - 没有工具或返回 401：创建新 token，粘贴到应用设置中，然后重新加载。
 - “Not in the MCP catalog”：选择 Add custom / manual remote server，并使用小写的 https://mcp.kurokit.com/mcp。
-- Last check 为空：打开被监控的页面，点击扩展，确认 This site 显示 Allowed。
+- Last check 为空：打开被监控的页面，点击扩展，确认 This site 显示 Allowed。如果曾关闭浏览器或电脑休眠，检查会暂停；重新打开并保持扩展已连接、站点已允许后，下一次成功检查会与最后保存的 baseline 比较并报告净变化（不补回中间每次变化）。RSS 与官方 API 监控由服务器端继续运行。
 - 首次检查为 0 个事件：正常；首次检查只保存快照。等待第二次检查。
 - n8n/Make/Zapier 收不到内容：检查 Webhook，使用生产环境 HTTPS 网址，启用工作流，并在 5s 内返回 2xx。参见 docs/webhooks.md。
 
